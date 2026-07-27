@@ -986,16 +986,44 @@ class AgendaDesklet extends Desklet.Desklet {
                 this._refresh(true);
                 break;
             case 'open':
-                if (this.calendar_command) {
-                    try {
-                        Util.spawnCommandLine(this.calendar_command);
-                    } catch (e) {
-                        logError('could not run calendar command: ' + e);
-                    }
-                }
+                this._openCalendarApp();
                 break;
         }
         return Clutter.EVENT_PROPAGATE;
+    }
+
+    /*
+     * Starts whatever the user nominated as their calendar application.
+     *
+     * The command is split into an argument vector here and passed to
+     * spawn as an array, so no shell ever sees it: nothing in the string
+     * can act as a pipe, a redirect or a command separator.
+     */
+    _openCalendarApp() {
+        let command = (this.calendar_command || '').trim();
+        if (!command)
+            return;
+
+        let argv = null;
+        try {
+            let [parsed, args] = GLib.shell_parse_argv(command);
+            if (parsed && args && args.length)
+                argv = args;
+        } catch (e) {
+            logError('calendar command could not be parsed: ' + e);
+            return;
+        }
+
+        if (!argv) {
+            logError('calendar command is empty');
+            return;
+        }
+
+        try {
+            Util.trySpawn(argv);
+        } catch (e) {
+            logError('could not start the calendar application: ' + e);
+        }
     }
 
     _originatesFromButton(event) {

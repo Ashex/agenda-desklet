@@ -12,7 +12,9 @@ const GLib = imports.gi.GLib;
 
 const UUID = 'agenda@ashex';
 
-Gettext.bindtextdomain(UUID, GLib.get_home_dir() + '/.local/share/locale');
+// get_user_data_dir() honours XDG_DATA_HOME and otherwise resolves to the
+// per-user data directory where Cinnamon installs xlet catalogues.
+Gettext.bindtextdomain(UUID, GLib.build_filenamev([GLib.get_user_data_dir(), 'locale']));
 
 function _(text) {
     return Gettext.dgettext(UUID, text);
