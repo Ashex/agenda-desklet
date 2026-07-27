@@ -3,7 +3,7 @@
 A Cinnamon desklet that keeps today's appointments where you'll actually see
 them. Built for the forgetful.
 
-![The Agenda desklet showing the next appointment and the rest of the day](screenshot.png)
+![The Agenda desklet showing the next appointment and the rest of the day](./desklet.png)
 
 The next thing you have to do gets the big card and a live countdown.
 Everything else for the rest of today queues up underneath. Tomorrow stays out
